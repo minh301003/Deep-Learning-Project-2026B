@@ -1,7 +1,3 @@
-"""
-Mã tham khảo: kiến trúc ResNet kiểu CIFAR theo kuangliu/pytorch-cifar (BasicBlock, stem conv3x3,
-không maxpool); dropout trong block theo Wide-ResNet (Zagoruyko & Komodakis, 2016).
-"""
 import os
 
 # Phải đặt TRƯỚC khi CUDA khởi tạo (cần cho use_deterministic_algorithms với cuBLAS).
@@ -187,7 +183,10 @@ class BasicBlock(nn.Module):
         out = self.norm2(self.conv2(self.drop(out)))
         return F.relu(out + self.shortcut(x))
 
-
+"""
+Mã tham khảo: kiến trúc ResNet kiểu CIFAR theo kuangliu/pytorch-cifar (BasicBlock, stem conv3x3,
+không maxpool); dropout trong block theo Wide-ResNet (Zagoruyko & Komodakis, 2016).
+"""
 class ResNet18(nn.Module):
     """ResNet-18 kiểu CIFAR: stem conv3x3 (không maxpool), 4 stage x 2 BasicBlock, kênh w,2w,4w,8w."""
 
